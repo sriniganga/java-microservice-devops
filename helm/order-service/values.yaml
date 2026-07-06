@@ -1,0 +1,42 @@
+replicaCount: 3   # HA: minimum 3 replicas spread across nodes/zones
+
+image:
+  repository: YOUR_DOCKERHUB_USERNAME/order-service
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: nginx
+  host: orders.example.com
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: 500m
+    memory: 1Gi
+
+# HA: autoscale between 3 and 10 pods on CPU
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+# HA: never allow more than 1 pod down during voluntary disruptions
+podDisruptionBudget:
+  enabled: true
+  maxUnavailable: 1
+
+# Prometheus Operator ServiceMonitor
+metrics:
+  serviceMonitor:
+    enabled: true
+    interval: 15s

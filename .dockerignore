@@ -1,0 +1,9 @@
+target/
+.git/
+.github/
+terraform/
+ansible/
+helm/
+argocd/
+monitoring/
+*.md

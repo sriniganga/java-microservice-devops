@@ -1,0 +1,9 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl

@@ -1,0 +1,37 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: order-service-alerts
+  namespace: monitoring
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: order-service.rules
+      rules:
+        - alert: OrderServiceDown
+          expr: count(up{job=~".*order-service.*"} == 1) < 2
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Fewer than 2 order-service pods are up"
+
+        - alert: OrderServiceHighErrorRate
+          expr: >
+            100 * sum(rate(http_server_requests_seconds_count{application="order-service",status=~"5.."}[5m]))
+            / sum(rate(http_server_requests_seconds_count{application="order-service"}[5m])) > 5
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "5xx error rate above 5% for 5 minutes"
+
+        - alert: OrderServiceHighLatency
+          expr: >
+            histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket{application="order-service"}[5m])) by (le)) > 1
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "P95 latency above 1s"
