@@ -8,7 +8,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/YOUR_GITHUB_USERNAME/java-microservice-devops.git
+    repoURL: https://github.com/sriniganga/java-microservice-devops.git
     targetRevision: main
     path: helm/order-service
     helm:

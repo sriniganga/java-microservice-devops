@@ -1,7 +1,7 @@
 replicaCount: 3   # HA: minimum 3 replicas spread across nodes/zones
 
 image:
-  repository: YOUR_DOCKERHUB_USERNAME/order-service
+  repository: sriniganga/order-service
   tag: "latest"
   pullPolicy: IfNotPresent
 
