@@ -21,9 +21,9 @@
 	<java.version>17</java.version>
 	<tomcat.version>10.1.55</tomcat.version>       
 	<sonar.organization>your-org</sonar.organization>
-        <jackson-bom.version>2.21.4</jackson-bom.version>        
+    <jackson-bom.version>2.21.4</jackson-bom.version>        
 	<sonar.host.url>http://localhost:9000</sonar.host.url>
-        <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jaco        co.xmlReportPaths>
+    <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
     </properties>
 
     <dependencies>
