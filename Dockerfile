@@ -13,6 +13,10 @@ RUN mvn clean package -DskipTests -B
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 
+# Refresh package index, then upgrade all OS packages to latest patched
+# versions (CVE remediation), then clean the index to keep the layer lean
+RUN apk update && apk upgrade --no-cache && rm -rf /var/cache/apk/*
+
 # Run as non-root user (security best practice, also caught by Trivy misconfig scan)
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 USER appuser
