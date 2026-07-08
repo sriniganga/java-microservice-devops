@@ -2,7 +2,7 @@ replicaCount: 3   # HA: minimum 3 replicas spread across nodes/zones
 
 image:
   repository: sriniganga/order-service
-  tag: "latest"
+  tag: "c6517f6"
   pullPolicy: IfNotPresent
 
 service:
